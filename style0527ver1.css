@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:transparent;
+  overflow:hidden;
+}
+
+/* =========================
+   全体
+========================= */
+
+.cover{
+  position:relative;
+  width:100vw;
+  height:100vh;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  background:transparent;
+}
+
+/* =========================
+   スタート演出
+========================= */
+
+.start{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:10;
+}
+
+.start::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:white;
+  opacity:0;
+  animation:flash 2.5s forwards;
+}
+
+.start::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+
+  width:20px;
+  height:20px;
+
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,.8);
+
+  transform:translate(-50%,-50%) scale(0);
+  animation:shock 2.5s forwards;
+}
+
+/* =========================
+   トラック
+========================= */
+
+.track{
+  position:absolute;
+  width:180%;
+  height:180%;
+  bottom:-70%;
+  left:-40%;
+
+  border-radius:50%;
+
+  opacity:.22;
+
+  background:
+    repeating-radial-gradient(
+      ellipse at center,
+      transparent 0px,
+      transparent 44px,
+      rgba(147,156,50,.16) 46px,
+      transparent 50px
+    );
+
+  transform:rotate(-10deg);
+
+  animation:wobbleTrack 6s infinite ease-in-out;
+}
+
+/* =========================
+   ノイズ
+========================= */
+
+.scribble{
+  position:absolute;
+  inset:0;
+
+  opacity:.05;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(49,84,152,.55) 4px,
+      transparent 6px
+    );
+
+  mix-blend-mode:screen;
+
+  animation:shake .25s infinite;
+}
+
+/* =========================
+   タイトル
+========================= */
+
+h1{
+  position:relative;
+  z-index:5;
+
+  font-family:'Zen Kurenaido', cursive;
+  font-size:clamp(48px,8vw,120px);
+  letter-spacing:.12em;
+
+  animation:wobble 2.2s infinite ease-in-out;
+}
+
+/* 色 */
+.o{ color:#939C32; }
+.s{ color:#315498; }
+
+/* 影 */
+h1::before{
+  content:attr(data-text);
+
+  position:absolute;
+  inset:0;
+
+  color:rgba(255,255,255,.05);
+
+  transform:translate(3px,3px);
+}
+
+/* =========================
+   ★シャッ！斜線（最終版）
+========================= */
+
+
+
+/* =========================
+   サブ
+========================= */
+
+.sub{
+  margin-top:30px;
+
+  color:#315498;
+
+  font-size:18px;
+  line-height:1.9;
+  letter-spacing:.12em;
+
+  text-align:center;
+
+  animation:wobble2 2.8s infinite ease-in-out;
+}
+
+/* =========================
+   アニメーション
+========================= */
+
+@keyframes wobble{
+  0%{ transform:rotate(-2deg); }
+  50%{ transform:rotate(-1deg) translate(1px,-1px); }
+  100%{ transform:rotate(-2deg); }
+}
+
+@keyframes wobble2{
+  0%{ transform:rotate(.6deg); }
+  50%{ transform:rotate(-.4deg); }
+  100%{ transform:rotate(.6deg); }
+}
+
+@keyframes shake{
+  0%{ transform:translate(0,0); }
+  25%{ transform:translate(1px,-1px); }
+  50%{ transform:translate(-1px,1px); }
+  100%{ transform:translate(0,0); }
+}
+
+@keyframes wobbleTrack{
+  0%{ transform:rotate(-10deg) scale(1); }
+  50%{ transform:rotate(-9deg) scale(1.01); }
+  100%{ transform:rotate(-10deg) scale(1); }
+}
+
+/* スタート */
+@keyframes flash{
+  0%{ opacity:0; }
+  2%{ opacity:1; }
+  6%{ opacity:0; }
+  100%{ opacity:0; }
+}
+
+@keyframes shock{
+  0%{
+    transform:translate(-50%,-50%) scale(0);
+    opacity:1;
+  }
+  40%{
+    transform:translate(-50%,-50%) scale(12);
+    opacity:0;
+  }
+  100%{
+    opacity:0;
+  }
+}
